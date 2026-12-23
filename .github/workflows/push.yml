@@ -2,34 +2,11 @@ name: Push
 on: [push]
 
 jobs:
-  #test:
-  #  strategy:
-  #    fail-fast: false
-  #    matrix:
-  #      python-version: [3.13]
-  #      poetry-version: [2.2.1]
-  #      os: [ubuntu-latest]
-  #  runs-on: ${{ matrix.os }}
-  #  steps:
-  #    - uses: actions/checkout@v2
-  #    - uses: actions/setup-python@v2
-  #      with:
-  #        python-version: ${{ matrix.python-version }}
-  #    - name: Run image
-  #      uses: abatilo/actions-poetry@v2.0.0
-  #      with:
-  #        poetry-version: ${{ matrix.poetry-version }}
-  #    - name: Install dependencies
-  #      run: poetry install
-  #    - name: Run tests
-  #      run: poetry run pytest --cov=./ --cov-report=xml
-  #    - name: Upload coverage to Codecov
-  #      uses: codecov/codecov-action@v1
   code-quality:
     strategy:
       fail-fast: false
       matrix:
-        python-version: [3.13]
+        python-version: ["3.14"]
         poetry-version: [2.2.1]
         os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
@@ -52,6 +29,8 @@ jobs:
         run: poetry run flake8 .
       - name: Run bandit
         run: poetry run bandit .
+      - name: Run tests
+        run: poetry run pytest
   validate-hacs:
     runs-on: "ubuntu-latest"
     steps:

@@ -6,8 +6,6 @@ from collections.abc import Callable, Coroutine
 from dataclasses import dataclass
 from typing import Any
 
-from flamerite_bt.const import Color
-from flamerite_bt.device import Device
 from homeassistant.components.select import (
     SelectEntity,
     SelectEntityDescription,
@@ -19,6 +17,8 @@ from homeassistant.helpers.entity_platform import (  # noqa: RUF100
 
 from .coordinator import FlameriteConfigEntry, FlameriteDataUpdateCoordinator
 from .entity import FlameriteEntity
+from .flamerite_bt.const import Color
+from .flamerite_bt.device import Device
 
 COLOR_NAME_MAP = {v.__str__(): v for v in Color}
 
