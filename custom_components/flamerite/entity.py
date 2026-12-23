@@ -1,6 +1,5 @@
 """Base class definition for Flamerite entities."""
 
-from flamerite_bt.device import Device
 from homeassistant.core import callback
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity import EntityDescription
@@ -8,6 +7,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN
 from .coordinator import FlameriteDataUpdateCoordinator
+from .flamerite_bt.device import Device
 
 
 class FlameriteEntity(CoordinatorEntity[FlameriteDataUpdateCoordinator]):

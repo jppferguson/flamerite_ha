@@ -7,13 +7,13 @@ import logging
 from typing import Any
 
 import voluptuous as vol
-from flamerite_bt.device import Device
 from homeassistant.components import bluetooth
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 from homeassistant.const import CONF_ADDRESS
 from homeassistant.helpers.device_registry import format_mac
 
 from .const import DOMAIN
+from .flamerite_bt.device import Device
 
 _LOGGER = logging.getLogger(__name__)
 

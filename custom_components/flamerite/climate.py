@@ -6,8 +6,6 @@ from collections.abc import Callable, Coroutine
 from dataclasses import dataclass
 from typing import Any
 
-from flamerite_bt.const import THERMOSTAT_MAX, THERMOSTAT_MIN, HeatMode
-from flamerite_bt.device import Device
 from homeassistant.components.climate import (
     ClimateEntity,
     ClimateEntityDescription,
@@ -27,6 +25,8 @@ from homeassistant.helpers.entity_platform import (  # noqa: RUF100
 
 from .coordinator import FlameriteConfigEntry, FlameriteDataUpdateCoordinator
 from .entity import FlameriteEntity
+from .flamerite_bt.const import THERMOSTAT_MAX, THERMOSTAT_MIN, HeatMode
+from .flamerite_bt.device import Device
 
 
 @dataclass(frozen=True, kw_only=True)
